@@ -4,10 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Actividad 7 - Tablas 2</title>
+    <link rel="stylesheet" href="actividad_07_2.css">
 </head>
 <body>
     <header>
         <h1>Actividad 7 - Tablas 2</h1>
     </header>
+    <table>
+    <tr>
+        <td></td>
+        <td colspan="3">Una tabla dentro de otra.</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>
+            <img src="images/junta.png" alt="Junta de Andalucía" width="100" height="100">
+        </td>
+
+        <td colspan="3">
+            <table class="tablaInterior">
+                <tr>
+                    <td rowspan="2"></td>
+                    <td class="azul"></td>
+                    <td rowspan="2"></td>
+                </tr>
+                <tr>
+                    <td class="azul"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+            </table>
+        </td>
+
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td colspan="3"></td>
+        <td></td>
+    </tr>
+</table>
 </body>
 </html>

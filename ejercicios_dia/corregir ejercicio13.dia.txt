@@ -1,0 +1,7 @@
+corregir ejercicio13.dia
+Entidades:
+Empresa ---> Presupuesto (Débil) ---> Acto ---> Camarero
+					   ---> Plato ---> Producto
+Empleado ---> Cocinero + Camarero 
+
+No hay asistente entidad.

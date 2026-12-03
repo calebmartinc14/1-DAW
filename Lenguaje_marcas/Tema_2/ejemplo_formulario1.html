@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios</title>
+</head>
+<body>
+    <header>
+        <h1>Ejemplos de Formularios</h1>
+    </header>
+    <form>
+        Añade tu página web:
+        <input type="url" name="homepage">
+        <br>
+        Agrega tu número de teléfono:
+        <input type="tel" name="phone">
+        <br>
+        Seleccione a qué hora ha registrado esta información:
+        <input type="time" name="time">
+        <br>
+        Que nota le da a este formulario:
+        <input type="number" name="rating" min="1" max="10">
+        <br>
+        <button type="reset">Reiniciar respuestas</button>
+        <br>
+        Seleccione su navegador favorito: <br>
+        <select id="navegador" name="navegador" size="1">
+            <option value="chrome">Google Chrome</option>
+            <option value="firefox">Mozilla Firefox</option>
+            <option value="edge">Microsoft Edge</option>
+            <option value="safari">Apple Safari</option>
+            <option value="opera" disabled>Opera</option>
+        </select>
+    </form> 
+</body>
+</html>

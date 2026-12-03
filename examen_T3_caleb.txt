@@ -1,0 +1,187 @@
+package Examen;
+
+import bpc.fantasmas.*;
+import javax.swing.text.TabableView;
+import java.util.Scanner;
+import static java.awt.event.KeyEvent.*;
+
+
+public class Ejercicio1 {
+    public static void main(String[] args) {
+        System.out.println("Introduzca un número entero para el estilo de tu fantasma (1-4)");
+        int estiloCaleb = new Scanner(System.in).nextInt();
+        System.out.println("Introduzca un número entero para el estilo del fantasma del ordenador (1-4)");
+        int estiloOrdenador = new Scanner(System.in).nextInt();
+        System.out.println("""
+                Ahora elija el nivel de dificultad.
+                0. Fácil
+                1. Normal
+                2. Difícil.
+                """);
+        int dificultad = new Scanner(System.in).nextInt();
+
+        System.out.println("Ahora introduzca la cantidad de filas del tablero");
+        int filas = new Scanner(System.in).nextInt();
+        System.out.println("Ahora introduzca la cantidad de columnas del tablero");
+        int columnas = new Scanner(System.in).nextInt();
+
+        //a
+        JuegoFantasmas juego = new JuegoFantasmas();
+        Tablero tablero = new Tablero(filas, columnas);
+        juego.setTablero(tablero);
+
+        //b
+        Moneda moneda = Moneda.crearMoneda();
+        Posicion centro = new Posicion(filas / 2, columnas / 2);
+        moneda.setPosicion(centro);
+
+        //mezcla entre el c y d (el c sin funciones)
+        Posicion esquinaSuperior = new Posicion(1, 1);
+        Posicion esquinaInferior = new Posicion(filas, columnas);
+        int estiloFantasma1 = EstiloFantasma.FANTASMA1;
+        int estiloFantasma2 = EstiloFantasma.FANTASMA2;
+        int estiloFantasma3 = EstiloFantasma.FANTASMA3;
+        int estiloFantasma4 = EstiloFantasma.FANTASMA4;
+
+        Fantasma fantasma1 = tablero.crearFantasma(esquinaSuperior, estiloFantasma1);
+        Fantasma fantasma2 = tablero.crearFantasma(esquinaInferior, estiloFantasma3);
+
+
+        //e
+        fantasma1.getPosicion();
+        fantasma2.getPosicion();
+        ControladorTeclado controlFantasma1 = new ControladorTeclado(VK_UP,VK_DOWN, VK_LEFT, VK_RIGHT);
+        juego.iniciarJuego();
+
+        //f
+        //if (dificultad==0){
+          //  ControladorTeclado controlFantasma2 = new ControladorTeclado();
+        }
+    }
+
+       /* if (estiloCaleb==1){
+           Fantasma fantasma1 = tablero.crearFantasma(esquinaSuperior, estiloFantasma1);
+        }else if(estiloCaleb==2){
+            fantasma1 = tablero.crearFantasma(esquinaSuperior, estiloFantasma2);
+        } else if (estiloCaleb==3) {
+            fantasma1 = tablero.crearFantasma(esquinaSuperior, estiloFantasma3);
+        } else if (estiloCaleb==4) {
+            fantasma1 = tablero.crearFantasma(esquinaSuperior, estiloFantasma4);
+        }else{
+            System.out.println("Tu fantasma no tiene estilo. No se inicia el juego.");
+        }
+
+        if (estiloOrdenador==1){
+            fantasma2 = tablero.crearFantasma(esquinaInferior, estiloFantasma1);
+        }else if(estiloOrdenador==2){
+            fantasma2 = tablero.crearFantasma(esquinaInferior, estiloFantasma2);
+        } else if (estiloOrdenador==3) {
+            fantasma2 = tablero.crearFantasma(esquinaInferior, estiloFantasma3);
+        } else if (estiloOrdenador==4) {
+            fantasma2 = tablero.crearFantasma(esquinaInferior, estiloFantasma4);
+        }else{
+            System.out.println("Tu fantasma no tiene estilo. No se inicia el juego.");
+        }
+
+        Fantasma fantasmaCaleb = tablero.crearFantasma(esquinaSuperior,estiloCaleb);
+*/
+
+
+
+
+--------------------------------------------------------------------------------------------------
+
+package Examen;
+import java.util.Scanner;
+
+import static java.lang.Integer.parseInt;
+
+public class Ejercicio2 {
+    public static void main(String[] args) {
+        System.out.println("Bienvenido al programa.");
+        System.out.println("Introduzca un DNI: ");
+        String dni = new Scanner(System.in).nextLine();
+        if(dni.matches("\\d{8}"+ "[A-Z]")){
+            System.out.println("Si cumple los requisitos.");
+            System.out.println(dni);
+        }else{
+            System.out.println("No se cumplen los requisitos.");
+        }
+        String letrasDni = "TRWAGMYFPDXBNJZSQVHLCKE";
+        int valorDni = Integer.parseInt(letrasDni, 23);
+        int resto = valorDni % 23;
+        if (resto==valorDni){
+            System.out.println("La letra del DNI coincide");
+        }else{
+            System.out.println("No coincide la letra del DNI");
+        }
+    }
+}
+
+
+--------------------------------------------------------------------------------------------------
+
+package Examen;
+
+import java.io.*;
+import java.util.Scanner;
+
+public class Ejercicio3 {
+    public static void main(String[] args) {
+        System.out.println("""
+                Bienvenido al programa. Seleccione una de las siguientes opciones:
+                1. Registrar persona.
+                2. Consultar persona.
+                """);
+        int opcion = new Scanner(System.in).nextInt();
+        if (opcion==1){
+            System.out.println("Ha seleccionado la opción Registrar persona.");
+            System.out.println("Introduzca el nombre de la persona a registrar: ");
+            String persona = new Scanner(System.in).nextLine();
+            System.out.println("Introduzca ahora el DNI");
+            String DNI = new Scanner(System.in).nextLine();
+            System.out.println("Introduzca por último la edad.");
+            int edad = new Scanner(System.in).nextInt();
+            File archivo = new File("datos_personales.txt");
+            try {
+                PrintWriter pr = new PrintWriter(archivo);
+                pr.println(persona);
+                pr.println(DNI);
+                pr.println(edad);
+                pr.close();
+            } catch (FileNotFoundException e) {
+                System.out.println(e.getMessage());;
+            }
+        }else if(opcion==2){
+            File archivo = new File("datos_personales.txt");
+            System.out.println("Ha seleccionado la opción Consultar persona");
+            boolean existe = archivo.exists();
+            if (existe){
+                System.out.println("El archivo si existe.");
+                System.out.println("Nombre: " + nombre);
+                System.out.println("Dni: " + DNI);
+                System.out.println("Edad " + edad);
+
+                /* BufferedReader bfr = new BufferedReader(archivo);
+                try {
+                   String person = bfr.readLine();
+                   String DNI = bfr.readLine();
+                   String eda = bfr.readLine();
+                   System.out.println("Nombre: " + person);
+                   System.out.println("Dni: " + DNI);
+                   System.out.println("Edad " + eda);
+                   bfr.close()
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                } */
+
+            }else{
+                System.out.println("El archivo no existe.");
+            }
+        }else{
+            System.out.println("No ha seleccionado una opción correcta.");
+        }
+    }
+}
+
+

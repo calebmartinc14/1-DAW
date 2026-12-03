@@ -1,0 +1,18 @@
+table, th, td {
+    border: 1px solid black;
+}
+
+td {
+    height: 30px;
+    width: 130px;
+    background-color: #ccffff;
+}
+
+.tablaInterior {
+    width: 100%;
+}
+
+.azul {
+    background-color: deepskyblue;
+    width: 180px;
+}

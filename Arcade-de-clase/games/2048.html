@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171d30"><title>2048 · Arcade de clase</title>
+<style>
+  :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#101728;color:#f1f4fb}
+  *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -15%,#4d425f,#22263d 40%,#101728 78%);display:flex;justify-content:center}
+  button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #f8d478;outline-offset:3px}.page{width:min(100%,890px);padding:31px 18px 50px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:23px}.eyebrow{color:#f8cb81;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:850;margin:0 0 8px}h1{font-size:clamp(40px,7vw,62px);letter-spacing:-.07em;line-height:1;margin:0}.head p:last-child{margin:10px 0 0;color:#b5b7cd;font-size:14px}.head-badge{font-size:12px;color:#f5dba9;background:#5b4761;border:1px solid #8a6680;border-radius:40px;padding:9px 13px;font-weight:750;white-space:nowrap}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:19px;align-items:start}.card,.info{background:linear-gradient(145deg,#333550,#242b44);border:1px solid #51536c;border-radius:20px;box-shadow:0 25px 65px #080e2080}.card{padding:19px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat{background:#1a2238;border:1px solid #474b64;border-radius:11px;padding:10px 14px}.stat small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800;color:#b7b7c9}.stat strong{font-size:25px;display:block;color:#ffe29b;font-variant-numeric:tabular-nums;margin-top:4px}.stat:nth-child(2) strong{color:#eac6fc}
+  .board{position:relative;aspect-ratio:1;width:min(100%,520px);margin:auto;background:#716a7a;border:5px solid #716a7a;border-radius:13px;touch-action:none;user-select:none;overflow:hidden}.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;padding:10px;width:100%;height:100%}.slot{background:#ffffff25;border-radius:7px}.tiles{position:absolute;inset:0;pointer-events:none}.tile{position:absolute;display:grid;place-items:center;font-size:clamp(20px,5vw,37px);font-weight:900;letter-spacing:-.04em;border-radius:7px;box-shadow:0 3px 0 #1d1f3240;transition:transform 125ms ease-in-out;will-change:transform}.tile.small{font-size:clamp(18px,4vw,30px)}.tile.tiny{font-size:clamp(16px,3.5vw,26px)}.tile.pop{animation:pop .17s ease-out}.tile.merge{animation:bump .2s ease-out}@keyframes pop{from{scale:.2;opacity:.2}to{scale:1;opacity:1}}@keyframes bump{50%{scale:1.17}}.tile[data-value="2"]{background:#f4e8d7;color:#4d4355}.tile[data-value="4"]{background:#f4dbaa;color:#4d4355}.tile[data-value="8"]{background:#f2aa70;color:#fff}.tile[data-value="16"]{background:#f27e79;color:#fff}.tile[data-value="32"]{background:#ed6682;color:#fff}.tile[data-value="64"]{background:#dc5b9c;color:#fff}.tile[data-value="128"]{background:#c394e9;color:#fff}.tile[data-value="256"]{background:#a381e7;color:#fff}.tile[data-value="512"]{background:#727fe8;color:#fff}.tile[data-value="1024"]{background:#5dabe8;color:#fff}.tile[data-value="2048"]{background:#74dfba;color:#173d37}.tile[data-value="4096"],.tile[data-value="8192"]{background:#4be8bb;color:#113e38}
+  .overlay{position:absolute;inset:0;background:#1d2238d8;display:grid;place-items:center;text-align:center;z-index:5;padding:15px}.overlay.hidden{display:none}.overlay h2{font-size:clamp(27px,5vw,39px);margin:0 0 8px;letter-spacing:-.05em}.overlay p{font-size:14px;color:#d1cfde;line-height:1.5;margin:0 0 18px}.primary{border:0;background:#f5cd87;color:#3a2c35;border-radius:10px;font-size:13px;padding:11px 16px;font-weight:850}.primary:hover{background:#ffe6ae}
+  .bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;color:#b8b7cb;font-size:12px}.new{background:#f5cd87;color:#392f3b;border:0;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:850}.info{padding:20px}.info h2{font-size:15px;margin:0 0 11px}.info p,.info li{font-size:12px;line-height:1.6;color:#c1c0cf}.info p{margin:0}.info ul{padding-left:18px;margin:12px 0 0}.mini{display:flex;gap:6px;margin-top:16px}.mini span{width:34px;height:34px;background:#48506a;display:grid;place-items:center;border-radius:7px;color:#f9deae;font-weight:800}.foot{text-align:center;color:#888da7;font-size:11px;margin-top:22px}
+  @media(max-width:700px){.layout{grid-template-columns:1fr}.info{display:none}.head-badge{display:none}.page{padding:22px 12px 35px}.card{padding:12px}.board{width:min(100%,500px)}.bottom{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="page"><header class="head"><div><p class="eyebrow">Puzzle numérico</p><h1>2048<span style="color:#f5cc85">.</span></h1><p>Une fichas iguales. Llega hasta 2048.</p></div><span class="head-badge">✦ PIENSA TU SIGUIENTE MOVIMIENTO</span></header>
+<div class="layout"><section class="card"><div class="stats"><div class="stat"><small>Puntuación</small><strong id="score">0</strong></div><div class="stat"><small>Récord</small><strong id="best">0</strong></div></div>
+<div class="board" id="board" aria-label="Tablero 2048" tabindex="0"><div class="grid" aria-hidden="true"></div><div class="tiles" id="tiles"></div><div class="overlay hidden" id="overlay"><div><h2 id="message-title"></h2><p id="message-text"></p><button class="primary" id="message-button"></button></div></div></div>
+<div class="bottom"><span>Flechas / WASD o desliza para mover las fichas</span><button class="new" id="new">↻ Nueva partida</button></div></section>
+<aside class="info"><h2>Cómo jugar</h2><p>Mueve todas las fichas en una dirección. Cuando dos del mismo valor se tocan, se fusionan y suman puntos.</p><ul><li>2 + 2 = 4</li><li>4 + 4 = 8</li><li>Sigue hasta llegar a 2048.</li></ul><div class="mini"><span>2</span><span>2</span><span>→</span><span style="background:#f4dbaa;color:#4d4355">4</span></div></aside></div><p class="foot">Una cifra más. Una jugada más.</p></main>
+<script>
+(()=>{
+  'use strict';
+  const boardEl=document.querySelector('#board'),tilesEl=document.querySelector('#tiles'),scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),overlay=document.querySelector('#overlay'),titleEl=document.querySelector('#message-title'),textEl=document.querySelector('#message-text'),buttonEl=document.querySelector('#message-button');
+  const gridEl=document.querySelector('.grid');for(let i=0;i<16;i++){const s=document.createElement('div');s.className='slot';gridEl.append(s)}
+  let grid,score=0,best=0,nextId=1,busy=false,won=false,finished=false,touch=null,modalAction=null;
+  try{best=Number(localStorage.getItem('arcade-2048-best')||0)||0}catch{}bestEl.textContent=best;
+  function geometry(){const side=boardEl.clientWidth,gap=10,size=(side-gap*5)/4;return{gap,size}}
+  function pos(r,c){const{gap,size}=geometry();return{x:gap+(size+gap)*c,y:gap+(size+gap)*r,size}}
+  function place(tile,instant=false){const p=pos(tile.r,tile.c);const el=tile.el;if(instant)el.style.transition='none';el.style.width=el.style.height=p.size+'px';el.style.transform=`translate(${p.x}px,${p.y}px)`;if(instant)requestAnimationFrame(()=>{el.style.transition=''})}
+  function appearance(tile){tile.el.dataset.value=tile.value;tile.el.textContent=tile.value;tile.el.classList.toggle('small',tile.value>=1024);tile.el.classList.toggle('tiny',tile.value>=10000)}
+  function createTile(r,c,value,animate=true){const tile={id:nextId++,r,c,value,el:document.createElement('div')};tile.el.className='tile'+(animate?' pop':'');appearance(tile);tilesEl.append(tile.el);place(tile,true);if(animate)setTimeout(()=>tile.el.classList.remove('pop'),180);grid[r][c]=tile;return tile}
+  function empty(){const cells=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(!grid[r][c])cells.push({r,c});return cells}
+  function spawn(){const spaces=empty();if(!spaces.length)return;const p=spaces[Math.floor(Math.random()*spaces.length)];createTile(p.r,p.c,Math.random()<.9?2:4)}
+  function update(){scoreEl.textContent=score;bestEl.textContent=best}
+  function hide(){overlay.classList.add('hidden')}
+  function show(title,copy,label,action){titleEl.textContent=title;textEl.textContent=copy;buttonEl.textContent=label;modalAction=action;overlay.classList.remove('hidden')}
+  function reset(){grid=Array.from({length:4},()=>Array(4).fill(null));tilesEl.innerHTML='';score=0;busy=false;won=false;finished=false;spawn();spawn();update();hide();boardEl.focus({preventScroll:true})}
+  function canMove(){if(empty().length)return true;for(let r=0;r<4;r++)for(let c=0;c<4;c++)if((r<3&&grid[r][c].value===grid[r+1][c].value)||(c<3&&grid[r][c].value===grid[r][c+1].value))return true;return false}
+  function move(dir){if(busy||finished||!overlay.classList.contains('hidden'))return;const next=Array.from({length:4},()=>Array(4).fill(null)),merged=[],removed=[];let changed=false,gained=0;
+    for(let line=0;line<4;line++){const ordered=[];for(let i=0;i<4;i++){const r=dir==='up'?i:dir==='down'?3-i:line,c=dir==='left'?i:dir==='right'?3-i:line;ordered.push({r,c})}
+      const existing=ordered.map(p=>grid[p.r][p.c]).filter(Boolean);let target=0;
+      for(let i=0;i<existing.length;i++){const a=existing[i],p=ordered[target];if(i+1<existing.length&&existing[i+1].value===a.value){const b=existing[++i];if(a.r!==p.r||a.c!==p.c||b.r!==p.r||b.c!==p.c)changed=true;a.r=b.r=p.r;a.c=b.c=p.c;a.value*=2;gained+=a.value;merged.push(a);removed.push(b);next[p.r][p.c]=a}else{if(a.r!==p.r||a.c!==p.c)changed=true;a.r=p.r;a.c=p.c;next[p.r][p.c]=a}target++}
+    }
+    if(!changed)return;busy=true;grid=next;score+=gained;if(score>best){best=score;try{localStorage.setItem('arcade-2048-best',String(best))}catch{}}update();
+    for(const row of grid)for(const tile of row)if(tile)place(tile);for(const tile of removed)place(tile);
+    setTimeout(()=>{for(const tile of removed)tile.el.remove();for(const tile of merged){appearance(tile);tile.el.classList.add('merge');setTimeout(()=>tile.el.classList.remove('merge'),210)}spawn();busy=false;
+      if(!won&&grid.some(row=>row.some(t=>t&&t.value>=2048))){won=true;show('¡Has llegado a 2048!','Puedes seguir sumando puntos si quieres.','Continuar',hide)}
+      else if(!canMove()){finished=true;show('Sin más movimientos','Has llenado el tablero. Inténtalo otra vez.','Nueva partida',reset)}
+    },135)
+  }
+  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
+  document.addEventListener('keydown',e=>{const dir=keys[e.key]||keys[e.key.toLowerCase()];if(dir){e.preventDefault();move(dir)}});
+  boardEl.addEventListener('pointerdown',e=>{touch={x:e.clientX,y:e.clientY}});boardEl.addEventListener('pointerup',e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;move(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')});
+  document.querySelector('#new').addEventListener('click',reset);buttonEl.addEventListener('click',()=>modalAction?.());
+  window.addEventListener('resize',()=>{for(const row of grid)for(const tile of row)if(tile)place(tile,true)});reset();
+})();
+</script>
+</body>
+</html>
